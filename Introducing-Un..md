@@ -1,15 +1,18 @@
-# Un 프로그래밍 언어
+# Un Programming Language
 
-Python 스타일의 인터프리터 언어
+A Python-style interpreted language
 
-## 동작 방식
-Un은 `.un` 확장자를 가진 파일을 C# 기반의 실행기를 통해 해석하여 동작합니다.
+## Execution Mechanism
 
----
+Un is executed by reading files with the `.un` extension using a program written in C#.
 
-## 1. 기본 문법
-### 변수 선언
-Un은 동적 타이핑을 지원하며, 변수는 아래와 같이 선언됩니다.
+## Structure
+
+Un supports dynamic typing. Variable declarations follow this format:
+
+```un
+name1, name2, ... = value1, value2, ...
+```
 
 ```un
 a = 1
@@ -17,11 +20,11 @@ a, b, c = 1, 2, 3
 a = (1, 2, 3)
 ```
 
----
+## Data Types
 
-## 2. 기본 자료형
+### Integer (int)
+A 64-bit signed integer.
 
-### **int** (64비트 정수)
 ```un
 a = 3048275133
 b = 0b11011010
@@ -30,7 +33,9 @@ d = 0xff38ab
 f = -39493
 ```
 
-### **float** (64비트 부동 소수점)
+### Floating Point (float)
+A 64-bit signed floating-point number.
+
 ```un
 a = 1937.393
 b = float("inf")
@@ -38,64 +43,109 @@ c = -2004.22
 d = 3.34e2
 ```
 
-### **str** (문자열)
+### String (str)
+Strings use either `"` or `'`. Interpolated strings use backticks (`` `...` ``).
+
 ```un
 a = "hello world!"
 b = 'my name is "lee"'
-c = `{a} {b}`  # 보간 문자열
+c = `{a} {b}`
 ```
 
-### **bool** (논리값)
+### Boolean (bool)
+A boolean data type.
+
 ```un
 a = true
 b = false
 ```
 
-### **date** (날짜형)
+### Date (date)
+Represents date values.
+
 ```un
 a = date("2024.1.1")
 ```
 
-### **tuple** (불변형 배열)
+### Tuple (tuple)
+An immutable collection of various data types.
+
 ```un
 a = (1, 2, 3)
 ```
 
-### **list** (가변형 배열)
+### List (list)
+A sequential collection of different data types.
+
 ```un
 a = [1, 4.3, "3", true, []]
 ```
-#### 주요 메서드
-- `add(value)`: 리스트 끝에 요소 추가
-- `insert(index, value)`: 특정 위치에 요소 삽입
-- `extend(iterable)`: 리스트 확장
-- `remove(value)`: 특정 요소 삭제
-- `pop(index)`: 특정 위치의 요소 제거 후 반환
-- `sort()`: 리스트 정렬
-- `reverse()`: 리스트 뒤집기
 
-### **dict** (딕셔너리)
+#### Methods
+- `add(value)`: Add an element to the end.
+- `insert(index, value)`: Insert an element at a specific position.
+- `extend(iterable)`: Extend the list.
+- `remove(value)`: Remove a specific element.
+- `pop(index)`: Remove and return an element at an index.
+- `sort()`: Sort the list.
+- `reverse()`: Reverse the list.
+
+### Dictionary (dict)
+A key-value pair data structure.
+
 ```un
 a = {1: "one", 5: 234, "hello": true}
 ```
 
-### **set** (집합)
+### Set (set)
+An unordered collection of unique elements.
+
 ```un
 a = {1, 2, 5.2, "hogo", ...}
 ```
 
-### **json** (JSON 데이터)
+### JSON (json)
+A JSON-like data type.
+
 ```un
-a = json('{"name": "usejun", "age": -1}')
+a = json('{"name": "usejun", "age": -1, ...}')
 ```
 
----
+### Writer (writer)
+Writes characters to a stream.
 
-## 3. 제어문
+```un
+using wt = writer(open("test.txt"))
+wt.write(1)
+wt.writeln("hello, world")
+```
 
-### **조건문** (`if`, `elif`, `else`)
+### Reader (reader)
+Reads from a stream.
+
+```un
+using rd = reader(open("test.txt"))
+writeln(rd.read()) # 1
+writeln(rd.readln()) # hello, world
+```
+
+## Functions
+Defined using the `fn` keyword.
+
+```un
+fn double(a)
+    return 2 * a
+    
+fn multiple(a, b)
+    return a * b
+```
+
+## Conditionals
+Use `if`, `elif`, and `else` keywords.
+
 ```un
 n = int(readln())
+
 if n < 10
     ...
 elif n < 100
@@ -104,14 +154,18 @@ else
     ...
 ```
 
-### **반복문**
-#### `for`
+## Loops
+### For Loop
+Iterates over iterable objects using `in`.
+
 ```un
 for i in range(1, 100)
     writeln(i)
 ```
 
-#### `while`
+### While Loop
+Runs while the condition is `true`.
+
 ```un
 fib = array(0, 21)
 fib[0] = 1
@@ -123,28 +177,9 @@ while (i < 20)
 writeln(fib)
 ```
 
----
+## Classes
+Use the `class` keyword to define classes. Use `self` for instance variables and `super` for parent classes.
 
-## 4. 함수
-함수는 `fn` 키워드를 사용하여 선언합니다.
-```un
-fn double(a)
-    return 2 * a
-
-fn multiple(a, b)
-    return a * b
-```
-
-### **람다 함수**
-```un
-f = (i) => i * i
-```
-
----
-
-## 5. 객체지향 프로그래밍
-
-### **클래스**
 ```un
 class point
     x = 0
@@ -159,38 +194,44 @@ p.y = -10
 p.print()
 ```
 
-### **오버로딩 가능 함수**
-- `__init__`: 생성자
-- `__add__`: 덧셈
-- `__sub__`: 뺄셈
-- `__mul__`: 곱셈
-- `__div__`: 나눗셈
-- `__eq__`: 비교 연산
-- `__len__`: `len()` 지원
-- `__getitem__`: 인덱싱 지원
-- `__setitem__`: 인덱스 값 변경 지원
+### Overloaded Functions
+- `__init__`: Constructor
+- `__add__`: Addition
+- `__sub__`: Subtraction
+- `__mul__`: Multiplication
+- `__div__`: Division
+- `__eq__`: Equality
+- `__len__`: Length support
+- `__getitem__`: Indexing support
+- `__setitem__`: Modify indexed values
 
----
+## Lambda Functions
+Defines anonymous functions.
 
-## 6. 파일 입출력
-
-### **쓰기**
 ```un
-using wt = writer(open("data.txt"))
-wt.write("Hello, Un!")
+f = (i) => i * i
 ```
 
-### **읽기**
+## Importing Modules
+Import other modules or packages.
+
 ```un
-using rd = reader(open("test.txt"))
-writeln(rd.read())  # 전체 읽기
-writeln(rd.readln())  # 한 줄 읽기
+import math
+import thread as t
 ```
 
----
+## File I/O
+Read and write files.
 
-## 7. 병렬 처리
-Un은 멀티스레딩을 지원합니다.
+```un
+file = open("data.txt", "w")
+file.write("Hello, Un!")
+file.close()
+```
+
+## Multithreading
+Supports parallel processing using the `thread` module.
+
 ```un
 import thread
 
@@ -200,13 +241,13 @@ fn task1(i)
 fn task2()
     writeln("Running in parallel")
 
-thread.foreach([1, 2, 3, 4], task1)  # 4개의 스레드에서 실행
-thread.run(10, task2)  # 10개의 스레드에서 실행
+thread.foreach([1, 2, 3, 4], task1) # Runs on 4 threads
+thread.run(10, task2) # Runs on 10 threads
 ```
 
----
+## Exception Handling
+Handle exceptions using `try`, `catch`, and `fin`.
 
-## 8. 예외 처리
 ```un
 try
     a = 10 / 0
@@ -216,49 +257,75 @@ fin
     write("fin")
 ```
 
----
+## Using Statement
+Manages resources automatically.
 
-## 9. 고급 기능
-
-### **using (자원 관리)**
 ```un
 using file = open(file_name)
 ```
 
-### **열거형 (enum)**
+## Enumerations
+Define enums using `enum`.
+
 ```un
 enum rank
     bronze, silver, gold, diamond
 ```
 
-### **슬라이싱 (slice)**
+## Slicing
+Extract a subset of a list.
+
 ```un
 l = [1, 2, 3, 4, 5]
-write(l[0:3])  # [1, 2, 3]
+write(l[0:3]) # [1, 2, 3]
 ```
 
-### **비동기 처리**
+## Async Functions
+Define asynchronous functions.
+
 ```un
 async fn api(url)
     return https.get(url)
+```
 
+## Await
+Waits for an asynchronous function to complete.
+
+```un
 data = await api(url)
 ```
 
-### **변수 삭제**
+## Delete (del)
+Deletes a variable.
+
 ```un
 a = 123
 write(a)
+
 del a
-write(a)  # error
+
+write(a) # error
 ```
 
-### **타입 힌트** (선택적)
+## String Interpolation
+Embed variables inside strings.
+
 ```un
+name = "usejun"
+age = 20
+s = `I am {name}, my age is {age}`
+```
+
+## Type Hints
+Supports optional type hints for variables and functions.
+
+```un
+a = 1
 b: int = 1
 c: str = 2
 d: my_custom_class = my_custom_class()
 
 fn multiply(a: int, b: int) -> int
-    return a * b
+    return a * b 
 ```
+

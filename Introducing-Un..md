@@ -219,3 +219,129 @@ d = Dog()
 d.speak()  # 출력: Bark
 ```
 
+---
+
+## 고급 기능
+
+### 모듈 및 패키지
+
+Un에서는 `import` 키워드를 사용하여 외부 모듈을 가져올 수 있습니다.
+
+```un
+import math
+import mymodule as m
+```
+
+또한, 여러 `.un` 파일을 패키지처럼 사용하려면 폴더 구조를 유지한 상태에서 `import`할 수 있습니다.
+
+```un
+import mypackage.mymodule
+```
+
+---
+
+### 파일 입출력
+
+파일을 열고 읽거나 쓸 수 있습니다.
+
+```un
+file = open("data.txt", "w")
+file.write("Hello, Un!")
+file.close()
+```
+
+리소스를 자동 관리하려면 `using` 문을 사용할 수 있습니다.
+
+```un
+using file = open("data.txt", "r")
+content = file.read()
+writeln(content)
+```
+
+---
+
+### 멀티스레딩
+
+Un은 `thread` 모듈을 사용하여 병렬 처리를 지원합니다.
+
+```un
+import thread
+
+fn task1(i)
+    writeln(`{i} : Running in parallel`)
+
+fn task2()
+    writeln("Running in parallel")
+
+thread.foreach([1, 2, 3, 4], task1) # 4개의 스레드에서 실행
+thread.run(10, task2) # 10개의 스레드에서 실행
+```
+
+---
+
+### 예외 처리
+
+예외를 처리하려면 `try`, `catch`, `fin` 키워드를 사용합니다.
+
+```un
+try
+    a = 10 / 0
+catch e
+    writeln(`Error: {e}`)
+fin
+    writeln("Execution completed")
+```
+
+---
+
+### 비동기 프로그래밍
+
+비동기 함수는 `async` 키워드로 정의되며, `await`을 사용하여 실행을 기다릴 수 있습니다.
+
+```un
+async fn fetch_data(url)
+    return https.get(url)
+
+data = await fetch_data("https://api.example.com/data")
+writeln(data)
+```
+
+---
+
+### 열거형
+
+Un에서는 `enum`을 사용하여 열거형을 정의할 수 있습니다.
+
+```un
+enum Rank
+    Bronze, Silver, Gold, Diamond
+
+r = Rank.Gold
+```
+
+---
+
+### 슬라이싱
+
+리스트의 일부를 추출할 수 있습니다.
+
+```un
+l = [1, 2, 3, 4, 5]
+writeln(l[0:3])  # 출력: [1, 2, 3]
+```
+
+---
+
+### 타입 힌트
+
+Un은 타입 힌트를 지원하여 보다 명확한 코드 작성을 가능하게 합니다.
+
+```un
+a: int = 1
+b: str = "Hello"
+
+fn multiply(a: int, b: int) -> int
+    return a * b
+```
+
+---

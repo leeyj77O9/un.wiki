@@ -36,5 +36,186 @@ else
     writeln("Large number")
 ```
 
-위 예제는 기본적인 함수 정의 및 조건문 사용을 보여줍니다. 더 자세한 사용법은 이후 섹션에서 설명합니다.
+위 예제는 기본적인 함수 정의 및 조건문 사용을 보여줍니다.
+
+---
+
+## 실행 방식
+
+Un 언어는 `.un` 확장자를 가진 파일을 C#으로 작성된 인터프리터를 통해 실행합니다. 
+
+### 실행 방법
+1. Un 인터프리터 설치 후, 터미널 또는 명령 프롬프트에서 다음 명령을 실행합니다.
+   ```sh
+   un filename.un
+   ```
+2. 스크립트 파일 없이 직접 코드를 실행할 수도 있습니다.
+   ```sh
+   un -i
+   ```
+   위 명령어를 실행하면 대화형(interactive) 모드로 진입하여 즉시 코드를 실행할 수 있습니다.
+
+### 기본 파일 구조
+Un 코드는 `.un` 확장자로 저장되며, 실행을 위해 특정한 진입점이 필요하지 않습니다. 다음은 Un 코드가 포함된 파일의 예시입니다:
+
+```un
+# example.un
+writeln("Hello, Un!")
+```
+
+위 파일을 실행하면 `Hello, Un!`이 출력됩니다.
+
+---
+
+## 문법 및 데이터 타입
+
+### 변수 선언 및 할당
+Un은 동적 타이핑을 지원하며, 변수 선언 시 별도의 타입 지정이 필요하지 않습니다. 여러 개의 변수를 한 번에 선언할 수도 있습니다.
+
+```un
+name1, name2 = "Alice", "Bob"
+a = 1
+b, c, d = 2.5, "Hello", true
+```
+
+### 데이터 타입
+Un에서 지원하는 기본 데이터 타입은 다음과 같습니다:
+
+- **정수 (int)**: 64비트 정수
+- **실수 (float)**: 64비트 부동소수점
+- **문자열 (str)**: `" "`, `' '` 또는 백틱(`` ` ``)으로 표현
+- **불리언 (bool)**: `true`, `false`
+- **날짜 (date)**: `date("YYYY.MM.DD")` 형식으로 표현
+- **튜플 (tuple)**: 불변(immutable) 자료형
+- **리스트 (list)**: 가변(mutable) 자료형
+- **딕셔너리 (dict)**: 키-값 쌍을 저장하는 자료형
+- **집합 (set)**: 중복을 허용하지 않는 자료형
+- **JSON (json)**: JSON 형식 데이터를 저장하는 자료형
+- **파일 입출력 (writer, reader)**: 파일 읽기 및 쓰기 지원
+
+### 예제 코드
+```un
+a = 3048275133
+b = 0b11011010
+c = 0o1274213
+d = 0xff38ab
+f = -39493
+
+a = "hello world!"
+b = 'my name is "lee"'
+c = `{a} {b}`
+```
+
+위 예제는 Un의 다양한 데이터 타입을 보여줍니다. 
+
+---
+
+## 제어문
+
+### 조건문
+Un에서는 `if`, `elif`, `else` 키워드를 사용하여 조건문을 작성할 수 있습니다.
+
+```un
+n = int(readln())
+
+if n < 10
+    writeln("Small number")
+elif n < 100
+    writeln("Medium number")
+else
+    writeln("Large number")
+```
+
+### 반복문
+반복문은 `for`과 `while`을 지원합니다.
+
+#### `for` 루프
+```un
+for i in range(1, 10)
+    writeln(i)
+```
+
+#### `while` 루프
+```un
+fib = array(0, 21)
+fib[0] = 1
+fib[1] = 1
+i = 2
+while i < 20
+    fib[i] = fib[i - 1] + fib[i - 2]
+    i += 1
+writeln(fib)
+```
+
+---
+
+## 함수
+
+### 함수 정의
+Un에서 함수는 `fn` 키워드를 사용하여 정의합니다.
+
+```un
+fn double(a)
+    return 2 * a
+
+fn multiple(a, b)
+    return a * b
+```
+
+### 람다 함수
+람다 함수는 `=>` 연산자를 사용하여 정의할 수 있습니다.
+
+```un
+f = (i) => i * i
+```
+
+---
+
+## 클래스 및 객체지향 프로그래밍
+
+### 클래스 정의
+Un에서는 `class` 키워드를 사용하여 클래스를 정의할 수 있습니다.
+
+```un
+class Point
+    x = 0
+    y = 0
+
+    fn print()
+        writeln(`{self.x} : {self.y}`)
+```
+
+### 객체 생성 및 사용
+```un
+p = Point()
+p.x = 10
+p.y = -10
+p.print()
+```
+
+### 메서드 오버로딩
+Un에서는 특정 연산자를 오버로딩할 수 있습니다.
+
+```un
+class Vector
+    x = 0
+    y = 0
+
+    fn __add__(other)
+        return Vector(self.x + other.x, self.y + other.y)
+```
+
+### 상속
+```un
+class Animal
+    fn speak()
+        writeln("Animal sound")
+
+class Dog : Animal
+    fn speak()
+        writeln("Bark")
+
+d = Dog()
+d.speak()  # 출력: Bark
+```
 

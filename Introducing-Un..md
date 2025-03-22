@@ -1,331 +1,40 @@
-# Un Programming Language
+## 개요
 
-A Python-style interpreted language
+### 소개
+이 문서는 사용자가 개발한 인터프리터 언어인 **Un Programming Language**(이하 Un)에 대한 공식 문서입니다. Un은 Python 스타일의 인터프리터 언어로, **동적 타이핑과 간결한 문법**을 제공합니다.
 
-## Execution Mechanism
+### 설계 목표
+본 언어는 다음과 같은 목표를 가지고 설계되었습니다:
+- **직관적인 문법**: Python과 유사한 문법을 사용하여 배우기 쉽고 직관적인 코드 작성을 가능하게 함
+- **강력한 데이터 타입 지원**: 기본적인 데이터 타입뿐만 아니라 JSON, Tuple, Set, Writer 등 다양한 데이터 타입을 지원
+- **C# 기반 실행 환경**: C#으로 작성된 인터프리터를 통해 .un 확장자의 파일을 실행
 
-Un is executed by reading files with the `.un` extension using a program written in C#.
+### 주요 특징
+Un은 다음과 같은 주요 기능을 갖추고 있습니다:
+- **동적 타이핑 지원**: 변수 선언 시 타입 지정 없이 자동으로 타입이 결정됨
+- **다양한 데이터 타입**: 정수, 실수, 문자열, 불리언, 날짜, 튜플, 리스트, 딕셔너리, JSON 등
+- **객체지향 프로그래밍 지원**: 클래스 및 메서드 정의 가능, 함수 오버로딩 제공
+- **파일 입출력 및 스트림 처리 지원**: Writer, Reader 등을 활용한 파일 읽기/쓰기
+- **병렬 및 비동기 프로그래밍 지원**: thread 모듈과 async/await 기능 제공
+- **예외 처리 및 리소스 자동 관리**: try-catch 및 using 문 지원
 
-## Structure
-
-Un supports dynamic typing. Variable declarations follow this format:
-
-```un
-name1, name2, ... = value1, value2, ...
-```
-
-```un
-a = 1
-a, b, c = 1, 2, 3
-a = (1, 2, 3)
-```
-
-## Data Types
-
-### Integer (int)
-A 64-bit signed integer.
-
-```un
-a = 3048275133
-b = 0b11011010
-c = 0o1274213
-d = 0xff38ab
-f = -39493
-```
-
-### Floating Point (float)
-A 64-bit signed floating-point number.
-
-```un
-a = 1937.393
-b = float("inf")
-c = -2004.22
-d = 3.34e2
-```
-
-### String (str)
-Strings use either `"` or `'`. Interpolated strings use backticks (`` `...` ``).
-
-```un
-a = "hello world!"
-b = 'my name is "lee"'
-c = `{a} {b}`
-```
-
-### Boolean (bool)
-A boolean data type.
-
-```un
-a = true
-b = false
-```
-
-### Date (date)
-Represents date values.
-
-```un
-a = date("2024.1.1")
-```
-
-### Tuple (tuple)
-An immutable collection of various data types.
-
-```un
-a = (1, 2, 3)
-```
-
-### List (list)
-A sequential collection of different data types.
-
-```un
-a = [1, 4.3, "3", true, []]
-```
-
-#### Methods
-- `add(value)`: Add an element to the end.
-- `insert(index, value)`: Insert an element at a specific position.
-- `extend(iterable)`: Extend the list.
-- `remove(value)`: Remove a specific element.
-- `pop(index)`: Remove and return an element at an index.
-- `sort()`: Sort the list.
-- `reverse()`: Reverse the list.
-
-### Dictionary (dict)
-A key-value pair data structure.
-
-```un
-a = {1: "one", 5: 234, "hello": true}
-```
-
-### Set (set)
-An unordered collection of unique elements.
-
-```un
-a = {1, 2, 5.2, "hogo", ...}
-```
-
-### JSON (json)
-A JSON-like data type.
-
-```un
-a = json('{"name": "usejun", "age": -1, ...}')
-```
-
-### Writer (writer)
-Writes characters to a stream.
-
-```un
-using wt = writer(open("test.txt"))
-wt.write(1)
-wt.writeln("hello, world")
-```
-
-### Reader (reader)
-Reads from a stream.
-
-```un
-using rd = reader(open("test.txt"))
-writeln(rd.read()) # 1
-writeln(rd.readln()) # hello, world
-```
-
-## Functions
-Defined using the `fn` keyword.
-
+### 사용 예시
 ```un
 fn double(a)
     return 2 * a
-    
+
 fn multiple(a, b)
     return a * b
-```
 
-## Conditionals
-Use `if`, `elif`, and `else` keywords.
-
-```un
 n = int(readln())
 
 if n < 10
-    ...
+    writeln("Small number")
 elif n < 100
-    ...
+    writeln("Medium number")
 else
-    ...
+    writeln("Large number")
 ```
 
-## Loops
-### For Loop
-Iterates over iterable objects using `in`.
-
-```un
-for i in range(1, 100)
-    writeln(i)
-```
-
-### While Loop
-Runs while the condition is `true`.
-
-```un
-fib = array(0, 21)
-fib[0] = 1
-fib[1] = 1
-i = 2
-while (i < 20)
-    fib[i] = fib[i - 1] + fib[i - 2]
-    i += 1
-writeln(fib)
-```
-
-## Classes
-Use the `class` keyword to define classes. Use `self` for instance variables and `super` for parent classes.
-
-```un
-class point
-    x = 0
-    y = 0
-
-    fn print()
-        writeln(`{self.x} : {self.y}`)
-
-p = point()
-p.x = 10
-p.y = -10
-p.print()
-```
-
-### Overloaded Functions
-- `__init__`: Constructor
-- `__add__`: Addition
-- `__sub__`: Subtraction
-- `__mul__`: Multiplication
-- `__div__`: Division
-- `__eq__`: Equality
-- `__len__`: Length support
-- `__getitem__`: Indexing support
-- `__setitem__`: Modify indexed values
-
-## Lambda Functions
-Defines anonymous functions.
-
-```un
-f = (i) => i * i
-```
-
-## Importing Modules
-Import other modules or packages.
-
-```un
-import math
-import thread as t
-```
-
-## File I/O
-Read and write files.
-
-```un
-file = open("data.txt", "w")
-file.write("Hello, Un!")
-file.close()
-```
-
-## Multithreading
-Supports parallel processing using the `thread` module.
-
-```un
-import thread
-
-fn task1(i)
-    writeln(`{i} : Running in parallel`)
-
-fn task2()
-    writeln("Running in parallel")
-
-thread.foreach([1, 2, 3, 4], task1) # Runs on 4 threads
-thread.run(10, task2) # Runs on 10 threads
-```
-
-## Exception Handling
-Handle exceptions using `try`, `catch`, and `fin`.
-
-```un
-try
-    a = 10 / 0
-catch e
-    writeln(`Error: {e}`)
-fin
-    write("fin")
-```
-
-## Using Statement
-Manages resources automatically.
-
-```un
-using file = open(file_name)
-```
-
-## Enumerations
-Define enums using `enum`.
-
-```un
-enum rank
-    bronze, silver, gold, diamond
-```
-
-## Slicing
-Extract a subset of a list.
-
-```un
-l = [1, 2, 3, 4, 5]
-write(l[0:3]) # [1, 2, 3]
-```
-
-## Async Functions
-Define asynchronous functions.
-
-```un
-async fn api(url)
-    return https.get(url)
-```
-
-## Await
-Waits for an asynchronous function to complete.
-
-```un
-data = await api(url)
-```
-
-## Delete (del)
-Deletes a variable.
-
-```un
-a = 123
-write(a)
-
-del a
-
-write(a) # error
-```
-
-## String Interpolation
-Embed variables inside strings.
-
-```un
-name = "usejun"
-age = 20
-s = `I am {name}, my age is {age}`
-```
-
-## Type Hints
-Supports optional type hints for variables and functions.
-
-```un
-a = 1
-b: int = 1
-c: str = 2
-d: my_custom_class = my_custom_class()
-
-fn multiply(a: int, b: int) -> int
-    return a * b 
-```
+위 예제는 기본적인 함수 정의 및 조건문 사용을 보여줍니다. 더 자세한 사용법은 이후 섹션에서 설명합니다.
 

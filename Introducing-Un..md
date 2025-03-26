@@ -293,7 +293,7 @@ import mypackage.mymodule
 파일을 열고 읽거나 쓸 수 있습니다.
 
 ```un
-file = open("data.txt", "w")
+file = writer(open("data.txt"))
 file.write("Hello, Un!")
 file.close()
 ```
@@ -301,7 +301,7 @@ file.close()
 리소스를 자동 관리하려면 `using` 문을 사용할 수 있습니다.
 
 ```un
-using file = open("data.txt", "r")
+using file = reader(open("data.txt")
 content = file.read()
 writeln(content)
 ```
